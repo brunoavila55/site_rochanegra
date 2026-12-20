@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+next-env.d.ts
+.next
+.work
+test-results
+playwright-report
+src/content/blog/*.json

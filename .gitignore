@@ -1,0 +1,17 @@
+node_modules
+.next
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.work
+test-results
+playwright-report
+*.log
+# Material de trabalho (fora do repositório)
+*.zip
+previews/
+.work/
+Gemini_Generated_Image_*.jpeg
+/logo-rocha_negra-1x.webp
