@@ -81,7 +81,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    await expect(page.locator("#blog .story")).toHaveCount(3);
+    await expect(page.locator("#blog .story")).toHaveCount(6);
     if (width === 390) await page.getByLabel("Abrir menu").click();
     await page
       .locator(width === 390 ? ".mobile-nav" : "footer")

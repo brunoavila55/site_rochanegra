@@ -40,7 +40,7 @@ const organization = {
 };
 export const revalidate = 300;
 export default async function Home() {
-  const posts = (await getPosts()).slice(0, 3).map(summary);
+  const posts = (await getPosts()).slice(0, 6).map(summary);
   return (
     <>
       <script

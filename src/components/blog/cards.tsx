@@ -1,17 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { dateLabel, blogPath, type Publication } from "@/types/blog";
+import { Meta } from "./meta";
+import { StoryAccordion } from "./accordion";
+import { blogPath, type Publication } from "@/types/blog";
 
-export function Meta({ post }: { post: Publication }) {
-  return (
-    <div className="post-meta">
-      <span>{post.category}</span>
-      <i aria-hidden="true" />
-      <time dateTime={post.published}>{dateLabel(post.published)}</time>
-    </div>
-  );
-}
 export function Story({
   post,
   featured = false,
@@ -60,6 +53,9 @@ export function Stories({
   home?: boolean;
 }) {
   if (!posts.length) return null;
+  const rows = Array.from({ length: Math.ceil(posts.length / 3) }, (_, i) =>
+    posts.slice(i * 3, i * 3 + 3),
+  );
   return (
     <section className="stories" id={home ? "blog" : undefined}>
       <div className="wrap">
@@ -72,9 +68,14 @@ export function Stories({
             Ver todas <ArrowRight size={18} />
           </Link>
         </div>
-        <div className="story-grid">
-          {posts.map((p) => (
-            <Story key={p.slug} post={p} />
+        <div className={"story-rows" + (rows.length > 1 ? " compact" : "")}>
+          {rows.map((row, i) => (
+            // O destaque alterna de lado a cada linha.
+            <StoryAccordion
+              key={row[0].slug}
+              posts={row}
+              initial={i % 2 ? row.length - 1 : 0}
+            />
           ))}
         </div>
       </div>
