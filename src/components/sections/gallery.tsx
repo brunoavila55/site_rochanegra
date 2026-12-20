@@ -1,11 +1,58 @@
 "use client";
-import { useRef, useState } from "react";
-import Image from "next/image";
+import { useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import Image, { getImageProps } from "next/image";
+import { useInView } from "motion/react";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { fotos } from "@/content/loja";
+const FlexCarousel = dynamic(
+  () => import("@/components/animations/flex-carousel"),
+  { ssr: false },
+);
+const slides = fotos.map(([name, title, alt]) => ({
+  // Versão de até 1200 px, suficiente para a textura do carrossel.
+  src: getImageProps({
+    src: "/images/" + name + ".webp",
+    alt: "",
+    width: 600,
+    height: 400,
+    quality: 85,
+  }).props.src,
+  title,
+  alt,
+}));
+
+// O mosaico permanece sem WebGL ou com movimento reduzido.
+const motionQuery = "(prefers-reduced-motion: reduce)";
+let webgl: boolean | undefined;
+function supportsWebgl() {
+  if (webgl === undefined) {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    webgl = Boolean(gl);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return webgl;
+}
+function subscribe(update: () => void) {
+  const media = matchMedia(motionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+function useCarousel() {
+  return useSyncExternalStore(
+    subscribe,
+    () => !matchMedia(motionQuery).matches && supportsWebgl(),
+    () => false,
+  );
+}
+
 export function Gallery() {
+  const carousel = useCarousel();
+  const section = useRef<HTMLElement>(null);
+  const near = useInView(section, { once: true, margin: "600px 0px" });
+  const [active, setActive] = useState(0);
   const [current, set] = useState<number | null>(null);
   const origin = useRef<HTMLButtonElement>(null);
   const start = useRef<number | null>(null);
@@ -13,43 +60,85 @@ export function Gallery() {
   const move = (dir: number) =>
     set((i) => ((i ?? 0) + dir + fotos.length) % fotos.length);
   return (
-    <section id="galeria" className="chapter gallery">
+    <section id="galeria" ref={section} className="chapter gallery">
       <div className="wrap">
         <div className="heading" data-reveal="">
           <span className="kicker">Galeria</span>
           <h2>Memória da Loja</h2>
         </div>
+      </div>
+      {carousel && (
+        <>
+          <div className="flex-stage">
+            {near && (
+              <FlexCarousel
+                items={slides}
+                label="Fotos da Loja"
+                preset="liquid"
+                intro="rise"
+                cardHeight={0.68}
+                gap={28}
+                squeeze={0.2}
+                focusOnClick
+                captions
+                radius={17}
+                lensWidth={2}
+                lensHeight={1.9}
+                bend={0.52}
+                reach={0.1}
+                liquid={0.55}
+                captureWheel={false}
+                onChange={setActive}
+              />
+            )}
+          </div>
+          <div className="gallery-expand">
+            <Button
+              variant="outline"
+              onClick={(e) => {
+                origin.current = e.currentTarget;
+                set(active);
+              }}
+            >
+              <Maximize2 size={16} /> Ampliar foto
+            </Button>
+          </div>
+        </>
+      )}
+      <div className="wrap">
         <Dialog
           open={current !== null}
           onOpenChange={(open) => {
             if (!open) set(null);
           }}
         >
-          <div className="mosaic">
-            {fotos.map(([name, label, description], i) => (
-              <button
-                type="button"
-                key={name}
-                data-mask=""
-                onClick={(e) => {
-                  origin.current = e.currentTarget;
-                  set(i);
-                }}
-                aria-label={"Ampliar foto — " + label}
-              >
-                <Image
-                  src={"/images/" + name + ".webp"}
-                  fill
-                  alt={description}
-                  sizes="(max-width: 700px) 95vw, 50vw"
-                  quality={85}
-                />
-                <span>
-                  <Maximize2 size={18} />
-                </span>
-              </button>
-            ))}
-          </div>
+          {!carousel && (
+            <div className="mosaic">
+              {fotos.map(([name, label, description], i) => (
+                <button
+                  type="button"
+                  key={name}
+                  data-mask=""
+                  onClick={(e) => {
+                    origin.current = e.currentTarget;
+                    set(i);
+                  }}
+                  aria-label={"Ampliar foto — " + label}
+                >
+                  <Image
+                    src={"/images/" + name + ".webp"}
+                    fill
+                    alt={description}
+                    sizes="(max-width: 700px) 95vw, 50vw"
+                    quality={85}
+                  />
+                  <span>
+                    <Maximize2 size={18} />
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           <DialogContent
             className="lightbox"
             onCloseAutoFocus={(e) => {

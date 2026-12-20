@@ -47,7 +47,19 @@ for (const width of [390, 1440]) {
       .toBeLessThan(10);
     await page.getByRole("button", { name: "1873" }).click();
     await expect(page.locator(".history h3")).toHaveText("Nasce a Rocha Negra");
-    await page.locator(".mosaic button").first().click();
+    const carousel = page.getByRole("region", { name: "Fotos da Loja" });
+    // A rolagem suave da âncora anterior pode ainda estar terminando.
+    await expect(async () => {
+      await page.locator("#galeria").scrollIntoViewIfNeeded();
+      await expect(carousel.locator("canvas")).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 10000 });
+    await expect(carousel).toContainText("Sessão de dezembro de 2026, 1 de 12");
+    await carousel.press("ArrowRight");
+    await expect(carousel).toContainText("Templo da Rocha Negra, 2 de 12");
+    await carousel.press("ArrowLeft");
+    await expect(carousel).toContainText("Sessão de dezembro de 2026, 1 de 12");
+    const expand = page.getByRole("button", { name: "Ampliar foto" });
+    await expand.click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("dialog")).toContainText(
@@ -57,7 +69,7 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("dialog")).toContainText("Sessão de dezembro");
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.locator(".mosaic button").first()).toBeFocused();
+    await expect(expand).toBeFocused();
     await page.locator(".contact-form button").click();
     await expect(page.locator(".contact-form [role=alert]")).toHaveCount(4);
     expect(errors).toEqual([]);
@@ -71,6 +83,8 @@ for (const width of [390, 1440]) {
       report.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
     ).toEqual([]);
     await expect(page.locator("canvas")).toHaveCount(0);
+    await page.locator(".mosaic button").first().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
   });
 }
 test("Páginas das distinções", async ({ page, request }) => {

@@ -206,15 +206,14 @@
   color: #f9dda0;
   margin-top: calc(var(--size) * 0.08 + 2.4vh);
   max-width: 1400px;
-  text-shadow:
-    0 2px 6px #03070e,
-    0 0 14px #03070e;
   letter-spacing: 0.025em;
   animation: appear 1s ease-out 0.5s both;
 }
 .hero h1 .inscription {
   display: block;
   text-wrap: balance;
+  /* text-shadow cobriria o gradiente recortado no texto. */
+  filter: drop-shadow(0 2px 5px #03070e);
 }
 .inscription strong {
   white-space: nowrap;
@@ -227,22 +226,6 @@
     serif;
   letter-spacing: 0.014em;
   margin-top: 1vh;
-  text-shadow: none;
-  background:
-    linear-gradient(100deg, transparent 40%, #fffbe6d9 50%, transparent 60%)
-      160% 0 / 260% 100% no-repeat,
-    linear-gradient(
-      175deg,
-      #ffefba 5%,
-      #fff2cd 27%,
-      #f6d794 52%,
-      #d3a55a 78%,
-      #efd195 95%
-    );
-  color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 4px 12px #000b);
-  animation: shine 7s ease-in-out 3.2s infinite;
 }
 .hero .ornament {
   margin: 1.4vh auto 0;

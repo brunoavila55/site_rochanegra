@@ -3,11 +3,13 @@ import Image from "next/image";
 import { useRef } from "react";
 import { useInView } from "motion/react";
 import { ChevronsDown } from "lucide-react";
-import { Inscription } from "@/components/layout/brand";
+import { GradientText } from "@/components/animations/gradient-text";
 import { Sound } from "@/components/animations/sound";
 import { Ornament } from "@/components/ui/geometry";
 import { loja } from "@/content/loja";
 
+// Dourados do site, do marfim ao ouro envelhecido.
+const gold = ["#fff2cd", "#f2d58b", "#d3a55a", "#f6d794"];
 const dust = Array.from({ length: 70 }, (_, i) => ({
   left: ((i * 43.27) % 100) + "%",
   top: 10 + ((i * 17.37) % 84) + "%",
@@ -86,7 +88,16 @@ export function Hero() {
           </div>
         </div>
         <h1 id="titulo">
-          <Inscription />
+          <span className="inscription">
+            <GradientText colors={gold} animationSpeed={9} angle={100}>
+              {loja.tratamento}
+            </GradientText>{" "}
+            <strong>
+              <GradientText colors={gold} animationSpeed={9} angle={100}>
+                {loja.nomeCurto}
+              </GradientText>
+            </strong>
+          </span>
         </h1>
         <Ornament />
       </div>

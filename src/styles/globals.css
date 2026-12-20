@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
+@import "./gradient-text.css";
 @import "./hero.css";
 @import "./editorial.css";
+@import "./flex-carousel.css";
 @import "./blog.css";
 @import "./distincao.css";
 @theme {
