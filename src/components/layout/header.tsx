@@ -9,7 +9,7 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
-import { navegacao } from "@/content/loja";
+import { mostrarGaleria, navegacao } from "@/content/loja";
 import { distincoes } from "@/content/distincoes";
 import { Brand } from "./brand";
 
@@ -87,9 +87,13 @@ export function Header({ blog = false }: { blog?: boolean }) {
           <nav aria-label="Menu móvel">
             {[
               ...sectionLinks,
-              <a href={blog ? "/#galeria" : "#galeria"} key="galeria">
-                Galeria
-              </a>,
+              ...(mostrarGaleria
+                ? [
+                    <a href={blog ? "/#galeria" : "#galeria"} key="galeria">
+                      Galeria
+                    </a>,
+                  ]
+                : []),
             ].map((link) => (
               <DialogClose key={link.key} asChild>
                 {link}

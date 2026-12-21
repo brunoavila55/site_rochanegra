@@ -1,4 +1,4 @@
-import { loja, navegacao } from "@/content/loja";
+import { loja, mostrarGaleria, navegacao } from "@/content/loja";
 import { Brand } from "./brand";
 import { Contacts } from "./contacts";
 import { ArrowUp } from "lucide-react";
@@ -9,7 +9,10 @@ export function Footer({ blog = false }: { blog?: boolean }) {
         <div className="footer-grid">
           <Brand blog={blog} />
           <nav aria-label="Rodapé">
-            {[...navegacao, ["galeria", "Galeria"]].map(([id, title]) => (
+            {[
+              ...navegacao,
+              ...(mostrarGaleria ? [["galeria", "Galeria"]] : []),
+            ].map(([id, title]) => (
               <a
                 href={id === "blog" ? "/blog" : (blog ? "/#" : "#") + id}
                 key={id}

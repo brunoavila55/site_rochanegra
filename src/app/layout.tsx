@@ -34,7 +34,11 @@ const description =
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
-  title: { default: title, template: "%s | " + loja.nomeCurto },
+  // Título da guia na home; as outras páginas usam o template.
+  title: {
+    default: "Resp.:.Loj.:.Simb.:. " + loja.nomeCurto,
+    template: "%s | " + loja.nomeCurto,
+  },
   description,
   openGraph: {
     title,

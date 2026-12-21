@@ -234,16 +234,11 @@
 .hero-base {
   position: absolute;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   inset: auto var(--edge) clamp(26px, 4.6vh, 66px);
   color: #f0cf87;
 }
-.sound {
-  display: flex;
-  align-items: center;
-}
-.sound,
 .scroll-hint,
 .hero-place {
   font-size: 10px;
@@ -251,17 +246,6 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   gap: 13px;
-}
-.sound-icon {
-  gap: 2px;
-}
-.sound-icon i {
-  width: 1.5px;
-  border-radius: 3px;
-  background: currentColor;
-}
-.sound[aria-pressed="true"] i {
-  animation: beat 0.83s ease infinite alternate;
 }
 .scroll-hint {
   position: absolute;
@@ -346,11 +330,6 @@
     transform: translateY(6px);
   }
 }
-@keyframes beat {
-  to {
-    transform: scaleY(0.3);
-  }
-}
 @keyframes float-up {
   0%,
   100% {
@@ -376,8 +355,7 @@
   .hero-base {
     bottom: 30px;
   }
-  .hero-place,
-  .sound span + span {
+  .hero-place {
     display: none;
   }
   .scene img {
@@ -389,8 +367,7 @@
   .scroll-hint {
     font-size: 8px;
   }
-  .hero .round-btn,
-  .hero .sound-icon {
+  .hero .round-btn {
     width: 40px;
     height: 40px;
   }

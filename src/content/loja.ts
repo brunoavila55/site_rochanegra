@@ -1,3 +1,10 @@
+// Seção "História" (linha do tempo de src/content/estudo.ts). Escondida por
+// enquanto: com true ela volta à página, ao menu e ao link da introdução.
+export const mostrarLinhaDoTempo = false;
+// Seção "Galeria" (carrossel de fotos). Escondida por enquanto: com true ela
+// volta à página, ao rodapé, ao menu do celular e ao link de "Nossa Loja".
+export const mostrarGaleria = false;
+
 export const loja = {
   logo: "/images/logo-rocha_negra-1x.webp",
   tratamento: "Fund.:.Sesq.:.Ben.:.Gr.:.Ben.:.Aug.:. e Resp.:.Loj.:.Simb.:.",
@@ -107,4 +114,4 @@ export const navegacao = [
   ["filantropia", "Filantropia"],
   ["blog", "Blog"],
   ["contato", "Contato"],
-];
+].filter(([id]) => id !== "historia" || mostrarLinhaDoTempo);

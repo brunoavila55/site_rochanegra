@@ -2,7 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, Users, Scale, Hammer, MapPin } from "lucide-react";
 import { principios } from "@/content/estudo";
-import { loja, acoes } from "@/content/loja";
+import {
+  loja,
+  acoes,
+  mostrarGaleria,
+  mostrarLinhaDoTempo,
+} from "@/content/loja";
 import { Ornament } from "@/components/ui/geometry";
 
 export function Introduction() {
@@ -27,9 +32,11 @@ export function Introduction() {
             Candiota, Jonathas Abbott, o médico e presidente do Estado Fernando
             Abbott e Deodoro da Fonseca, que em 1889 proclamaria a República.
           </p>
-          <a href="#historia" className="inline-link">
-            Conheça a nossa história <ArrowDownRight size={17} />
-          </a>
+          {mostrarLinhaDoTempo && (
+            <a href="#historia" className="inline-link">
+              Conheça a nossa história <ArrowDownRight size={17} />
+            </a>
+          )}
         </div>
         <figure className="frame arch" data-mask="">
           <Image
@@ -130,9 +137,11 @@ export function Lodge() {
           </a>
           <p>{loja.historia}</p>
           <p>{loja.proposito}</p>
-          <a href="#galeria" className="inline-link">
-            Conheça a galeria <ArrowDownRight size={17} />
-          </a>
+          {mostrarGaleria && (
+            <a href="#galeria" className="inline-link">
+              Conheça a galeria <ArrowDownRight size={17} />
+            </a>
+          )}
         </div>
       </div>
     </section>

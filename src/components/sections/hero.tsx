@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { useInView } from "motion/react";
 import { ChevronsDown } from "lucide-react";
 import { GradientText } from "@/components/animations/gradient-text";
-import { Sound } from "@/components/animations/sound";
 import { Ornament } from "@/components/ui/geometry";
 import { loja } from "@/content/loja";
 
@@ -102,7 +101,6 @@ export function Hero() {
         <Ornament />
       </div>
       <div className="hero-base">
-        <Sound />
         <a
           aria-label="Role para explorar"
           className="scroll-hint"

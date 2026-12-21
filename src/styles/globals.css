@@ -57,8 +57,7 @@ h3 {
   text-wrap: balance;
 }
 .action,
-.round-btn,
-.sound-icon {
+.round-btn {
   border: 1px solid #d6b470a8;
   transition:
     background-color 0.35s,
@@ -112,14 +111,12 @@ h3 {
   border-color: #e2ba72;
 }
 .outlined:hover,
-.round-btn:hover,
-.sound:hover .sound-icon {
+.round-btn:hover {
   background-color: #372c1dd9;
   border-color: #ffe5a8;
   color: #fff4cb;
 }
-.round-btn,
-.sound-icon {
+.round-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;

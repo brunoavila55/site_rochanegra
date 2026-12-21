@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { mostrarGaleria, mostrarLinhaDoTempo } from "../src/content/loja";
 for (const width of [390, 1440]) {
   test("Navegação, conteúdo e galeria em " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -9,16 +10,7 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Fund.:.Sesq.:.Ben.:.Gr.:.Ben.:.Aug.:. e Resp.:.Loj.:.Simb.:. Rocha Negra Nº 1",
     );
-    await expect(page.locator(".sound")).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    await page.locator(".sound").click();
-    await expect(page.locator(".sound")).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await page.locator(".sound").click();
+    await expect(page.locator(".sound")).toHaveCount(0);
     await expect(page.locator(".crest img")).toBeVisible();
     await expect(page.locator(".hero-buttons")).toHaveCount(0);
     if (width < 800) await page.getByLabel("Abrir menu").click();
@@ -33,43 +25,61 @@ for (const width of [390, 1440]) {
           .evaluate((el) => Math.abs(el.getBoundingClientRect().top - 76)),
       )
       .toBeLessThan(10);
-    if (width < 800) await page.getByLabel("Abrir menu").click();
-    await page
-      .locator(width < 800 ? ".mobile-nav" : "footer")
-      .getByRole("link", { name: "História" })
-      .click();
-    await expect
-      .poll(() =>
-        page
-          .locator("#historia")
-          .evaluate((el) => Math.abs(el.getBoundingClientRect().top - 76)),
-      )
-      .toBeLessThan(10);
-    await page.getByRole("button", { name: "1873" }).click();
-    await expect(page.locator(".history h3")).toHaveText("Nasce a Rocha Negra");
-    const carousel = page.getByRole("region", { name: "Fotos da Loja" });
-    // A rolagem suave da âncora anterior pode ainda estar terminando.
-    await expect(async () => {
-      await page.locator("#galeria").scrollIntoViewIfNeeded();
-      await expect(carousel.locator("canvas")).toBeVisible({ timeout: 1000 });
-    }).toPass({ timeout: 10000 });
-    await expect(carousel).toContainText("Sessão de dezembro de 2026, 1 de 12");
-    await carousel.press("ArrowRight");
-    await expect(carousel).toContainText("Templo da Rocha Negra, 2 de 12");
-    await carousel.press("ArrowLeft");
-    await expect(carousel).toContainText("Sessão de dezembro de 2026, 1 de 12");
-    const expand = page.getByRole("button", { name: "Ampliar foto" });
-    await expand.click();
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("dialog")).toContainText(
-      "Templo da Rocha Negra",
-    );
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.getByRole("dialog")).toContainText("Sessão de dezembro");
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(expand).toBeFocused();
+    if (mostrarLinhaDoTempo) {
+      if (width < 800) await page.getByLabel("Abrir menu").click();
+      await page
+        .locator(width < 800 ? ".mobile-nav" : "footer")
+        .getByRole("link", { name: "História" })
+        .click();
+      await expect
+        .poll(() =>
+          page
+            .locator("#historia")
+            .evaluate((el) => Math.abs(el.getBoundingClientRect().top - 76)),
+        )
+        .toBeLessThan(10);
+      await page.getByRole("button", { name: "1873" }).click();
+      await expect(page.locator(".history h3")).toHaveText(
+        "Nasce a Rocha Negra",
+      );
+    } else {
+      await expect(page.locator("#historia")).toHaveCount(0);
+      await expect(page.locator('a[href="#historia"]')).toHaveCount(0);
+    }
+    if (mostrarGaleria) {
+      const carousel = page.getByRole("region", { name: "Fotos da Loja" });
+      // A rolagem suave da âncora anterior pode ainda estar terminando.
+      await expect(async () => {
+        await page.locator("#galeria").scrollIntoViewIfNeeded();
+        await expect(carousel.locator("canvas")).toBeVisible({ timeout: 1000 });
+      }).toPass({ timeout: 10000 });
+      await expect(carousel).toContainText(
+        "Sessão de dezembro de 2026, 1 de 12",
+      );
+      await carousel.press("ArrowRight");
+      await expect(carousel).toContainText("Templo da Rocha Negra, 2 de 12");
+      await carousel.press("ArrowLeft");
+      await expect(carousel).toContainText(
+        "Sessão de dezembro de 2026, 1 de 12",
+      );
+      const expand = page.getByRole("button", { name: "Ampliar foto" });
+      await expand.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("ArrowRight");
+      await expect(page.getByRole("dialog")).toContainText(
+        "Templo da Rocha Negra",
+      );
+      await page.keyboard.press("ArrowLeft");
+      await expect(page.getByRole("dialog")).toContainText(
+        "Sessão de dezembro",
+      );
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(expand).toBeFocused();
+    } else {
+      await expect(page.locator("#galeria")).toHaveCount(0);
+      await expect(page.locator('a[href$="#galeria"]')).toHaveCount(0);
+    }
     await page.locator(".contact-form button").click();
     await expect(page.locator(".contact-form [role=alert]")).toHaveCount(4);
     expect(errors).toEqual([]);

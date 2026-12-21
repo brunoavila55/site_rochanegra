@@ -15,7 +15,7 @@ import { Contacts } from "@/components/layout/contacts";
 import { ContactForm } from "@/components/sections/contact-form";
 import { Footer } from "@/components/layout/footer";
 import { Scroll } from "@/components/animations/scroll";
-import { loja } from "@/content/loja";
+import { loja, mostrarGaleria, mostrarLinhaDoTempo } from "@/content/loja";
 import { siteUrl } from "@/lib/url";
 export const metadata = {
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
@@ -57,12 +57,12 @@ export default async function Home() {
         <Hero />
         <Stories posts={posts} home />
         <Introduction />
-        <History />
+        {mostrarLinhaDoTempo && <History />}
         <Principles />
         <Philosophy />
         <Lodge />
         <Philanthropy />
-        <Gallery />
+        {mostrarGaleria && <Gallery />}
         <section className="chapter contact" id="contato">
           <div className="wrap split">
             <div className="copy" data-reveal="">
