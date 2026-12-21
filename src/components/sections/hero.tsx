@@ -8,19 +8,14 @@ import { Sound } from "@/components/animations/sound";
 import { Ornament } from "@/components/ui/geometry";
 import { loja } from "@/content/loja";
 
-// Dourados do site, do marfim ao ouro envelhecido.
-const gold = ["#fff2cd", "#f2d58b", "#d3a55a", "#f6d794"];
-const dust = Array.from({ length: 70 }, (_, i) => ({
-  left: ((i * 43.27) % 100) + "%",
+// Ouro envelhecido com variação curta de tom: reflexo discreto, sem metal.
+const gold = ["#e3d2a8", "#c9ab6f", "#dcc799", "#c4a66a"];
+const dust = Array.from({ length: 18 }, (_, i) => ({
+  left: ((i * 47.31) % 100) + "%",
   top: 10 + ((i * 17.37) % 84) + "%",
   animationDelay: -i * 0.8 + "s",
   animationDuration: 6 + (i % 11) + "s",
   scale: 0.5 + (i % 6) * 0.2,
-}));
-// Pontos de luz que orbitam o brasão.
-const sparks = Array.from({ length: 12 }, (_, i) => ({
-  transform: `rotate(${i * 30}deg)`,
-  animationDelay: -i * 0.45 + "s",
 }));
 
 export function Hero() {
@@ -57,7 +52,6 @@ export function Hero() {
       </div>
       <div className="hero-copy">
         <div className="crest" aria-hidden="true">
-          <div className="crest-rays" />
           <div className="crest-halo" />
           <svg className="crest-ring" viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="97" />
@@ -67,13 +61,6 @@ export function Hero() {
           <svg className="crest-ring outer" viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="98" strokeDasharray="14 6 2 6" />
           </svg>
-          <div className="crest-sparks">
-            {sparks.map((style, i) => (
-              <i key={i} style={style}>
-                <b />
-              </i>
-            ))}
-          </div>
           <div className="crest-logo">
             <Image
               src={loja.logo}
@@ -84,16 +71,15 @@ export function Hero() {
               fetchPriority="high"
               unoptimized
             />
-            <span className="crest-shine" />
           </div>
         </div>
         <h1 id="titulo">
           <span className="inscription">
-            <GradientText colors={gold} animationSpeed={9} angle={100}>
+            <GradientText colors={gold} animationSpeed={14} angle={100}>
               {loja.tratamento}
             </GradientText>{" "}
             <strong>
-              <GradientText colors={gold} animationSpeed={9} angle={100}>
+              <GradientText colors={gold} animationSpeed={14} angle={100}>
                 {loja.nomeCurto}
               </GradientText>
             </strong>

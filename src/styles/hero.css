@@ -6,7 +6,7 @@
   justify-content: center;
   min-height: max(690px, 100svh);
   overflow: hidden;
-  background: #050a14;
+  background: var(--obsidian);
   text-align: center;
 }
 .camera,
@@ -24,37 +24,38 @@
 .scene img {
   object-fit: cover;
   object-position: 50% 0%;
+  /* Recupera os detalhes da fachada sem clarear o céu. */
+  filter: brightness(1.12) contrast(1.06) saturate(0.88);
   animation:
     night-in 2.2s ease-out both,
     approach 30s ease-in-out 2.2s infinite alternate;
   transform-origin: 50% 20%;
 }
-/* Escurece as bordas e cria um fundo para o texto sobre a fachada. */
+/* Sombra só onde o texto precisa dela; a fachada continua legível. */
 .atmosphere {
   z-index: -3;
   background:
     radial-gradient(
-      ellipse 46% 30% at 50% 64%,
-      #030812d9 0%,
-      #04091499 55%,
+      ellipse 44% 24% at 50% 72%,
+      #090d14c7 0%,
+      #090d1480 55%,
       transparent 100%
     ),
-    radial-gradient(circle 30vh at 50% 34%, #050a1499, transparent 100%),
     linear-gradient(
       to bottom,
-      #030712f2,
-      #0307128c 14%,
-      #03071226 34%,
-      #03071240 62%,
-      #030712d9 88%,
-      #050a14 100%
+      #090d14e6,
+      #090d1466 13%,
+      transparent 30%,
+      #090d1414 58%,
+      #090d14b3 86%,
+      var(--obsidian) 100%
     ),
     linear-gradient(
       to right,
-      #030712b3,
-      transparent 30%,
-      transparent 70%,
-      #030712b3
+      #090d1499,
+      transparent 28%,
+      transparent 72%,
+      #090d1499
     );
 }
 .dust {
@@ -64,9 +65,10 @@
   position: absolute;
   width: 2px;
   height: 2px;
-  background: #ffe2a0;
+  background: #e3d2a8;
   border-radius: 50%;
-  box-shadow: 0 0 6px 1px #ffc657;
+  opacity: 0.6;
+  box-shadow: 0 0 4px #c4a66a;
   animation: float-up linear infinite;
 }
 .hero-copy {
@@ -92,40 +94,17 @@
 .crest > * {
   grid-area: 1 / 1;
 }
-.crest-rays {
-  position: absolute;
-  inset: -30%;
-  z-index: -3;
-  background: repeating-conic-gradient(
-    #ffd47e00 0deg,
-    #ffd47e2e 2deg,
-    #ffd47e00 5deg,
-    #ffd47e00 12deg
-  );
-  mask-image: radial-gradient(
-    circle closest-side,
-    #000 40%,
-    #0009 58%,
-    transparent 75%
-  );
-  mix-blend-mode: screen;
-  animation:
-    fade 2.4s ease 0.4s both,
-    orbit 120s linear infinite;
-}
 .crest-halo {
   position: absolute;
-  inset: -12%;
+  inset: -8%;
   z-index: -2;
   border-radius: 50%;
   background: radial-gradient(
     circle closest-side,
-    #ffcf7466 0%,
-    #f3b54c33 55%,
-    #e0a03c14 78%,
+    #c4a66a33 0%,
+    #c4a66a14 60%,
     transparent 100%
   );
-  animation: breathe 6s ease-in-out infinite;
 }
 .crest-ring {
   position: absolute;
@@ -133,78 +112,39 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #e6bd6a;
-  stroke-width: 0.7;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 3px #f2c56e99);
-  animation: orbit 90s linear infinite;
+  stroke: var(--gold);
+  stroke-width: 0.6;
+  opacity: 0.6;
+  animation: orbit 160s linear infinite;
 }
 .crest-ring.outer {
   inset: -8%;
   width: 116%;
   height: 116%;
-  stroke-width: 0.5;
-  opacity: 0.55;
+  stroke-width: 0.45;
+  opacity: 0.35;
   animation-direction: reverse;
-  animation-duration: 140s;
-}
-.crest-sparks {
-  position: absolute;
-  inset: -4%;
-  animation: orbit 40s linear infinite;
-}
-.crest-sparks i {
-  position: absolute;
-  inset: 0;
-}
-.crest-sparks b {
-  position: absolute;
-  top: -3px;
-  left: calc(50% - 3px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff2c9;
-  box-shadow:
-    0 0 6px 2px #ffd479,
-    0 0 16px 4px #f1b2477a;
-  animation: twinkle 2.6s ease-in-out infinite;
-  animation-delay: inherit;
+  animation-duration: 220s;
 }
 .crest-logo {
   position: relative;
   width: 88%;
   aspect-ratio: 1;
   border-radius: 50%;
-  filter: drop-shadow(0 6px 18px #000c) drop-shadow(0 0 22px #ffc35a70);
-  animation: drift 8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 22px #000000b3);
 }
 .crest-logo img {
   width: 100%;
   height: 100%;
 }
 /* Reflexo que atravessa só a área do brasão. */
-.crest-shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-      105deg,
-      transparent 38%,
-      #fff8dccc 50%,
-      transparent 62%
-    )
-    160% 0 / 260% 100% no-repeat;
-  mask: url(/images/logo-rocha_negra-1x.webp) center / contain no-repeat;
-  mix-blend-mode: overlay;
-  animation: shine 7s ease-in-out 2.4s infinite;
-}
 
 .hero h1 {
   font:
     600 clamp(18px, 1.85vw, 34px)/1.3 var(--cormorant),
     serif;
-  color: #f9dda0;
-  margin-top: calc(var(--size) * 0.08 + 2.4vh);
+  color: var(--gold-light);
+  margin-top: calc(var(--size) * 0.07 + 2.4vh);
   max-width: 1400px;
   letter-spacing: 0.025em;
   animation: appear 1s ease-out 0.5s both;
@@ -213,7 +153,7 @@
   display: block;
   text-wrap: balance;
   /* text-shadow cobriria o gradiente recortado no texto. */
-  filter: drop-shadow(0 2px 5px #03070e);
+  filter: drop-shadow(0 2px 6px #090d14) drop-shadow(0 0 18px #090d14b3);
 }
 .inscription strong {
   white-space: nowrap;
@@ -237,7 +177,7 @@
   justify-content: space-between;
   align-items: center;
   inset: auto var(--edge) clamp(26px, 4.6vh, 66px);
-  color: #f0cf87;
+  color: var(--gold-light);
 }
 .sound {
   display: flex;
@@ -246,8 +186,8 @@
 .sound,
 .scroll-hint,
 .hero-place {
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   gap: 13px;
@@ -276,7 +216,7 @@
   animation: bob 2.3s infinite;
 }
 .hero-place {
-  color: #d9c7a3;
+  color: var(--ivory);
 }
 .paused * {
   animation-play-state: paused !important;
@@ -299,31 +239,6 @@
     filter: blur(8px);
   }
 }
-@keyframes breathe {
-  50% {
-    opacity: 0.6;
-    transform: scale(0.94);
-  }
-}
-@keyframes twinkle {
-  50% {
-    opacity: 0.25;
-    transform: scale(0.5);
-  }
-}
-@keyframes shine {
-  0%,
-  60% {
-    background-position:
-      160% 0,
-      0 0;
-  }
-  100% {
-    background-position:
-      -60% 0,
-      0 0;
-  }
-}
 @keyframes appear {
   from {
     opacity: 0;
@@ -334,11 +249,6 @@
 @keyframes orbit {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes drift {
-  50% {
-    transform: translateY(-5px);
   }
 }
 @keyframes bob {
@@ -357,7 +267,7 @@
     opacity: 0;
   }
   45% {
-    opacity: 0.9;
+    opacity: 0.6;
   }
   to {
     transform: translate(18px, -110px);
@@ -383,11 +293,11 @@
   .scene img {
     animation: night-in 1.6s ease-out both;
   }
-  .dust i:nth-child(n + 14) {
+  .dust i:nth-child(n + 10) {
     display: none;
   }
   .scroll-hint {
-    font-size: 8px;
+    font-size: 10px;
   }
   .hero .round-btn,
   .hero .sound-icon {

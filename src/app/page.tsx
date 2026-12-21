@@ -5,11 +5,9 @@ import { Hero } from "@/components/sections/hero";
 import {
   Introduction,
   Principles,
-  Philosophy,
   Lodge,
   Philanthropy,
 } from "@/components/sections/editorial";
-import { History } from "@/components/sections/history";
 import { Gallery } from "@/components/sections/gallery";
 import { Contacts } from "@/components/layout/contacts";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -57,9 +55,8 @@ export default async function Home() {
         <Hero />
         <Stories posts={posts} home />
         <Introduction />
-        <History />
+        {/* Nossa história (components/sections/history.tsx) oculta por ora. */}
         <Principles />
-        <Philosophy />
         <Lodge />
         <Philanthropy />
         <Gallery />

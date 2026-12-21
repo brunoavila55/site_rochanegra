@@ -34,7 +34,11 @@ const description =
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
-  title: { default: title, template: "%s | " + loja.nomeCurto },
+  title: {
+    // Título da aba na página inicial.
+    default: "Resp.:.Loj.:.Simb.:. Rocha Negra Nº 1",
+    template: "%s | " + loja.nomeCurto,
+  },
   description,
   openGraph: {
     title,

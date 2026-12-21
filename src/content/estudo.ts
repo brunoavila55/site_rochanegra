@@ -79,7 +79,7 @@ export const principios = [
   [
     "Liberdade, igualdade e fraternidade",
     "O conhecimento proporciona a certeza de princípios como liberdade, igualdade e fraternidade, demonstrando amor ao próximo e à pátria.",
-    "Rony Fábio Marcon, Venerável Mestre, na Sessão Magna “A Libertária” (2023)",
+    "Rony Fabio Marcon, Venerável Mestre, na Sessão Magna “A Libertária” (2023)",
     true,
   ],
   [

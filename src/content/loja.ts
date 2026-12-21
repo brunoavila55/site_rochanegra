@@ -101,8 +101,6 @@ export const fotos = [
 export const navegacao = [
   ["inicio", "Início"],
   ["maconaria", "A Rocha Negra"],
-  ["historia", "História"],
-  ["filosofia", "Educadora"],
   ["nossa-loja", "Nossa Loja"],
   ["filantropia", "Filantropia"],
   ["blog", "Blog"],

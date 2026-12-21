@@ -36,17 +36,15 @@ for (const width of [390, 1440]) {
     if (width < 800) await page.getByLabel("Abrir menu").click();
     await page
       .locator(width < 800 ? ".mobile-nav" : "footer")
-      .getByRole("link", { name: "História" })
+      .getByRole("link", { name: "Nossa Loja" })
       .click();
     await expect
       .poll(() =>
         page
-          .locator("#historia")
+          .locator("#nossa-loja")
           .evaluate((el) => Math.abs(el.getBoundingClientRect().top - 76)),
       )
       .toBeLessThan(10);
-    await page.getByRole("button", { name: "1873" }).click();
-    await expect(page.locator(".history h3")).toHaveText("Nasce a Rocha Negra");
     const carousel = page.getByRole("region", { name: "Fotos da Loja" });
     // A rolagem suave da âncora anterior pode ainda estar terminando.
     await expect(async () => {

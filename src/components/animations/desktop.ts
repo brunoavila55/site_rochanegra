@@ -68,9 +68,9 @@ export function startScroll() {
       if (desktop) {
         hero.addEventListener("pointermove", pan);
         for (const [target, yPercent] of [
-          [".camera", 21],
-          [".dust", 32],
-          [".hero-copy", 8],
+          [".camera", 10],
+          [".dust", 14],
+          [".hero-copy", 5],
         ] as const) {
           gsap.to(target, {
             yPercent,
@@ -83,16 +83,6 @@ export function startScroll() {
             },
           });
         }
-        gsap.to(".library img", {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".library",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
       }
       document.querySelectorAll("[data-reveal]").forEach((group) => {
         gsap.from(group.children, {

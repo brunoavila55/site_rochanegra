@@ -63,8 +63,7 @@ export function Gallery() {
     <section id="galeria" ref={section} className="chapter gallery">
       <div className="wrap">
         <div className="heading" data-reveal="">
-          <span className="kicker">Galeria</span>
-          <h2>Memória da Loja</h2>
+          <h2>Galeria</h2>
         </div>
       </div>
       {carousel && (
@@ -76,7 +75,7 @@ export function Gallery() {
                 label="Fotos da Loja"
                 preset="liquid"
                 intro="rise"
-                cardHeight={0.68}
+                cardHeight={0.8}
                 gap={28}
                 squeeze={0.2}
                 focusOnClick

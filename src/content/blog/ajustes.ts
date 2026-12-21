@@ -29,6 +29,7 @@ export const trocas: [RegExp | string, string][] = [
   [/\b[Nn]\.?[º°ª]\.?(?:\s|&nbsp;)?(\d)/g, "Nº $1"],
   ["Roca Negra", "Rocha Negra"],
   ["Rony Marcou", "Rony Marcon"],
+  ["Rony Fábio Marcon", "Rony Fabio Marcon"],
   ["já<br>recebeu", "já recebeu"],
   ["e a<br>Loja da Perfeição", "e a Loja de Perfeição"],
   ["Deodordo", "Deodoro"],

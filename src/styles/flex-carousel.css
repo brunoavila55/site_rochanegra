@@ -26,7 +26,7 @@
 }
 
 .flex-carousel:focus-visible {
-  box-shadow: inset 0 0 0 2px #ffe197;
+  box-shadow: inset 0 0 0 2px var(--focus);
 }
 
 .flex-carousel__caption {
@@ -51,7 +51,7 @@
   flex-direction: column;
   align-items: center;
   max-width: 100%;
-  color: #f2deb3;
+  color: var(--gold-light);
   font-family: var(--cormorant), serif;
   font-size: 20px;
   font-weight: 500;
@@ -68,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: #edca82;
+  color: var(--gold);
   font-size: 12px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -148,12 +148,16 @@
 }
 
 .gallery .flex-stage {
-  height: clamp(380px, 44vw, 640px);
+  height: clamp(340px, 34vw, 500px);
+}
+/* A galeria ganha a largura maior da página. */
+.gallery > .wrap {
+  width: min(100% - 2 * var(--edge), 1400px);
 }
 .gallery-expand {
   display: flex;
   justify-content: center;
-  margin-top: 26px;
+  margin-top: 32px;
 }
 @media (max-width: 1000px) {
   .flex-carousel__caption {
