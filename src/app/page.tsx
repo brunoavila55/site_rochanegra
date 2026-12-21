@@ -6,7 +6,7 @@ import {
   Introduction,
   Principles,
   Lodge,
-  Philanthropy,
+  Educator,
 } from "@/components/sections/editorial";
 import { Gallery } from "@/components/sections/gallery";
 import { Contacts } from "@/components/layout/contacts";
@@ -58,7 +58,8 @@ export default async function Home() {
         {/* Nossa história (components/sections/history.tsx) oculta por ora. */}
         <Principles />
         <Lodge />
-        <Philanthropy />
+        {/* Laços com a comunidade (Philanthropy) oculta por ora. */}
+        <Educator />
         <Gallery />
         <section className="chapter contact" id="contato">
           <div className="wrap split">

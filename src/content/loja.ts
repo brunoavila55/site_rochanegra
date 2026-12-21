@@ -102,7 +102,7 @@ export const navegacao = [
   ["inicio", "Início"],
   ["maconaria", "A Rocha Negra"],
   ["nossa-loja", "Nossa Loja"],
-  ["filantropia", "Filantropia"],
+  ["educadora", "Educadora"],
   ["blog", "Blog"],
   ["contato", "Contato"],
 ];

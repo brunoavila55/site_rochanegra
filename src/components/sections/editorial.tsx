@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDownRight, Users, Scale, Hammer, MapPin } from "lucide-react";
 import { principios } from "@/content/estudo";
 import { loja, acoes } from "@/content/loja";
@@ -97,6 +98,47 @@ export function Lodge() {
     </section>
   );
 }
+// A Educadora: ocupa na home o lugar de "Laços com a comunidade".
+export function Educator() {
+  return (
+    <section id="educadora" className="chapter community">
+      <div className="wrap split">
+        <div className="copy" data-reveal="">
+          <span className="kicker">A Educadora</span>
+          <h2>O conhecimento liberta</h2>
+          <p className="lead">
+            “O conhecimento liberta, permitindo buscar verdades que embasam a
+            essência individual, formando uma identidade única.”
+          </p>
+          <p>
+            Na Sessão Magna dos 150 anos, Rony Fabio Marcon lembrou que a
+            transmissão do conhecimento é crucial para a evolução humana. A
+            Rocha Negra sempre tratou a educação como base da liberdade
+            individual e da consciência.
+          </p>
+          <p>
+            Por isso, ajudou a criar escolas públicas que seguem ativas em São
+            Gabriel. Em 2023, recebeu professores das redes municipal, estadual
+            e particular para contar essa trajetória e agradecer o seu trabalho.
+          </p>
+          <Link href="/distincao/educadora" className="inline-link">
+            Rocha Negra, a Educadora <ArrowDownRight size={17} />
+          </Link>
+        </div>
+        <figure data-mask="" className="frame">
+          <Image
+            fill
+            src="/images/distincoes/educadora.webp"
+            alt="Fachada da Escola XV de Novembro em São Gabriel"
+            sizes="(max-width:760px) 90vw, 44vw"
+          />
+          <figcaption>Escola XV de Novembro · São Gabriel</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export function Philanthropy() {
   return (
     <section id="filantropia" className="chapter community">
