@@ -3,6 +3,7 @@
 // Imagens: coloque os arquivos em public/images/distincoes/ com o nome
 // indicado em `arquivo` (WebP). Enquanto o arquivo não existir, a figura
 // não é exibida.
+export type Moldura = "arco" | "oval" | "passe" | "cantos" | "fio" | "suave";
 export type Distincao = {
   slug: string;
   nome: string;
@@ -10,6 +11,8 @@ export type Distincao = {
   paragrafos: string[];
   lista?: string[];
   fecho?: string[];
+  // Moldura das fotos da página (estilos em src/styles/molduras.css).
+  moldura: Moldura;
   imagens: { arquivo: string; legenda: string; alt: string }[];
   leiaMais?: { titulo: string; slug: string }[];
 };
@@ -18,6 +21,7 @@ export const distincoes: Distincao[] = [
   {
     slug: "libertaria",
     nome: "Libertária",
+    moldura: "passe",
     resumo:
       "Em 1884, a Rocha Negra declarou livres todas as pessoas escravizadas de São Gabriel, completando 900 cartas de alforria.",
     paragrafos: [
@@ -44,6 +48,7 @@ export const distincoes: Distincao[] = [
   {
     slug: "fundadora",
     nome: "Fundadora",
+    moldura: "fio",
     resumo:
       "Em 1928, a Rocha Negra e outras três Lojas fundaram a Grande Loja Maçônica do Estado do Rio Grande do Sul.",
     paragrafos: [
@@ -69,6 +74,7 @@ export const distincoes: Distincao[] = [
   {
     slug: "semeadora-de-luz",
     nome: "Semeadora de Luz",
+    moldura: "suave",
     resumo: "A Rocha Negra fundou e reergueu Lojas em cinco cidades da região.",
     paragrafos: [
       "A Rocha Negra disseminou a luz da sabedoria maçônica muito além do seu templo. Com seu espírito maçônico e a amizade fraternal entre as Lojas da região, fundou e reergueu Lojas coirmãs nos Orientes de Rosário do Sul, Cacequi, São Vicente do Sul, São Francisco de Assis e São Sepé.",
@@ -85,6 +91,7 @@ export const distincoes: Distincao[] = [
   {
     slug: "educadora",
     nome: "Educadora",
+    moldura: "arco",
     resumo:
       "Do curso noturno de 1907 ao Colégio Estadual XV de Novembro, os Irmãos alfabetizaram gerações em São Gabriel.",
     paragrafos: [
@@ -111,6 +118,7 @@ export const distincoes: Distincao[] = [
   {
     slug: "beneficente",
     nome: "Beneficente",
+    moldura: "cantos",
     resumo:
       "Desde 1906, os Irmãos estão ao lado do Asilo São João e da Santa Casa de Caridade.",
     paragrafos: [
@@ -133,6 +141,7 @@ export const distincoes: Distincao[] = [
   {
     slug: "piedosa",
     nome: "Piedosa",
+    moldura: "oval",
     resumo:
       "A Rocha Negra iniciou religiosos e reuniu fundos para concluir a Igreja Matriz de São Gabriel.",
     paragrafos: ["A Rocha Negra iniciou quatro religiosos:"],

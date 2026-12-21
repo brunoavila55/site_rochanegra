@@ -88,19 +88,23 @@ export default async function Page({ params }: Props) {
       </div>
       {imagens.map((img, n) => (
         <figure key={img.arquivo} className="distinction-figure">
-          <div className="moldura" style={{ maxWidth: img.width + 30 }}>
-            <div className="moldura-arco">
-              <div className="frame">
-                <Image
-                  src={imagePath(img.arquivo)}
-                  alt={img.alt}
-                  width={img.width}
-                  height={img.height}
-                  sizes="(max-width:900px) 92vw, 860px"
-                  quality={85}
-                  loading={n === 0 ? "eager" : undefined}
-                />
-              </div>
+          <div
+            className="distinction-photo"
+            // Folga para os filetes (24px) e a margem do passe-partout (40px).
+            style={{
+              maxWidth: img.width + 24 + (d.moldura === "passe" ? 40 : 0),
+            }}
+          >
+            <div className={`frame moldura moldura-${d.moldura}`}>
+              <Image
+                src={imagePath(img.arquivo)}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                sizes="(max-width:900px) 92vw, 860px"
+                quality={85}
+                loading={n === 0 ? "eager" : undefined}
+              />
             </div>
           </div>
           <figcaption>{img.legenda}</figcaption>

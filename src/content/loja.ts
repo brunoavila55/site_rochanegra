@@ -16,6 +16,8 @@ export const loja = {
   cep: "97300-422",
   mapa: "https://goo.gl/maps/6muPaeZdiYJWC8BN6",
   email: "contato@rochanegra.com.br",
+  // Login do WordPress (o endereço padrão /wp-admin está escondido no CMS).
+  cmsLogin: "https://cms.rochanegra.com.br/login/",
   instagram: "https://www.instagram.com/rochanegran1",
   facebook: "https://www.facebook.com/rochranegran1",
   whatsapp: "",

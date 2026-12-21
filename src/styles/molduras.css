@@ -1,0 +1,91 @@
+/* Molduras discretas para fotos: filetes finos em dourado apagado.
+   Uso: no elemento que recorta a foto (o .frame), some "moldura" e um tipo:
+   moldura-arco, moldura-oval, moldura-passe, moldura-cantos, moldura-fio,
+   moldura-suave. O filete externo é um outline afastado (o vão fica
+   transparente sobre qualquer fundo): o elemento pai precisa de uns 10px de
+   folga em volta. */
+.moldura {
+  --filete: #c9a45c8c;
+  --filete-leve: #c9a45c66;
+  box-shadow: 0 24px 50px -30px #000c;
+}
+.frame.moldura:after {
+  display: none;
+}
+
+/* Arco: topo em arco suave, filete junto à foto e outro afastado. */
+.frame.moldura-arco {
+  border-radius: 50% 50% 0 0 / var(--curva, 34%) var(--curva, 34%) 0 0;
+  box-shadow:
+    0 0 0 1px var(--filete),
+    0 24px 50px -30px #000c;
+  outline: 1px solid var(--filete-leve);
+  outline-offset: 8px;
+}
+
+/* Oval: medalhão com dois filetes. */
+.frame.moldura-oval {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--filete),
+    0 24px 50px -30px #000c;
+  outline: 1px solid var(--filete-leve);
+  outline-offset: 7px;
+}
+
+/* Passe-partout: margem escura larga e filete fino, como quadro de museu. */
+.frame.moldura-passe {
+  border: clamp(12px, 2vw, 20px) solid #0e131c;
+  box-shadow:
+    0 0 0 1px var(--filete-leve),
+    0 24px 50px -30px #000c;
+}
+.frame.moldura-passe:after {
+  display: block;
+  inset: 0;
+  border: 1px solid var(--filete);
+  border-radius: 0;
+}
+
+/* Cantos: só cantoneiras finas nos quatro cantos, por dentro da foto. */
+.frame.moldura-cantos {
+  border-radius: 2px;
+}
+.frame.moldura-cantos:after {
+  --c: #e8cf98cc;
+  --l: clamp(22px, 3vw, 34px);
+  display: block;
+  inset: clamp(8px, 1.2vw, 14px);
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--c) 0 0) left top / var(--l) 1px,
+    linear-gradient(var(--c) 0 0) left top / 1px var(--l),
+    linear-gradient(var(--c) 0 0) right top / var(--l) 1px,
+    linear-gradient(var(--c) 0 0) right top / 1px var(--l),
+    linear-gradient(var(--c) 0 0) left bottom / var(--l) 1px,
+    linear-gradient(var(--c) 0 0) left bottom / 1px var(--l),
+    linear-gradient(var(--c) 0 0) right bottom / var(--l) 1px,
+    linear-gradient(var(--c) 0 0) right bottom / 1px var(--l);
+  background-repeat: no-repeat;
+}
+
+/* Filete duplo: retângulo com um filete na foto e outro afastado. */
+.frame.moldura-fio {
+  border: 1px solid var(--filete);
+  border-radius: 0;
+  outline: 1px solid var(--filete-leve);
+  outline-offset: 6px;
+}
+
+/* Suave: cantos arredondados e um filete afastado. */
+.frame.moldura-suave {
+  border-radius: 18px;
+  outline: 1px solid var(--filete);
+  outline-offset: 6px;
+}
+
+/* Home: o arco da introdução mantém a curva mais alta do desenho original. */
+.arch.moldura-arco {
+  --curva: 42%;
+}

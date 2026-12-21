@@ -38,7 +38,7 @@ export function Introduction() {
             </a>
           )}
         </div>
-        <figure className="frame arch" data-mask="">
+        <figure className="frame arch moldura moldura-arco" data-mask="">
           <Image
             fill
             sizes="(max-width:760px) 90vw, 42vw"
@@ -119,7 +119,7 @@ export function Lodge() {
   return (
     <section id="nossa-loja" className="chapter lodge">
       <div className="wrap split">
-        <figure data-mask="" className="frame">
+        <figure data-mask="" className="frame moldura moldura-passe">
           <Image
             fill
             src={"/images/" + loja.foto + ".webp"}
@@ -161,7 +161,7 @@ export function Philanthropy() {
             </div>
           ))}
         </div>
-        <figure data-mask="" className="frame">
+        <figure data-mask="" className="frame moldura moldura-cantos">
           <Image
             fill
             src="/images/distincoes/beneficente.webp"

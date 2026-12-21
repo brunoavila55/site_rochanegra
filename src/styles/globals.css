@@ -6,6 +6,7 @@
 @import "./flex-carousel.css";
 @import "./blog.css";
 @import "./distincao.css";
+@import "./molduras.css";
 @theme {
   --color-gold: #c9a45c;
   --color-light: #f2d58b;
@@ -268,6 +269,39 @@ h3 {
   margin-right: -8px;
   color: #f2d58b;
 }
+.mast-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #c9a45c80;
+  border-radius: 2px;
+  font:
+    500 12px var(--cinzel),
+    serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f2d58b;
+  background: #060b1340;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.login:hover {
+  background-color: #372c1dd9;
+  border-color: #ffe5a8;
+  color: #fff4cb;
+}
 .overlay,
 .panel {
   animation: fade 0.35s ease both;
@@ -347,6 +381,16 @@ h3 {
   .mast .brand img,
   .mast.scrolled .brand img {
     width: 54px;
+  }
+  .login {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .login span {
+    display: none;
   }
   .footer-grid .brand {
     justify-self: center;
