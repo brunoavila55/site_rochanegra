@@ -45,9 +45,61 @@
 .distinction-figure {
   margin-top: clamp(40px, 5vw, 70px);
 }
+/* Moldura em arco: dourada, com pedra-chave no topo. A foto mantém a própria
+   proporção; a curva do arco (em cqw) acompanha a largura de cada moldura. */
+.distinction-figure .moldura {
+  --borda: 15px;
+  --curva: 24cqw;
+  container-type: inline-size;
+  margin-inline: auto;
+  padding-top: 12px;
+}
+.distinction-figure .moldura-arco {
+  position: relative;
+  padding: var(--borda);
+  border-radius: 50% 50% 4px 4px / var(--curva) var(--curva) 4px 4px;
+  background: linear-gradient(
+    158deg,
+    #f7e0a3,
+    #b48a44 20%,
+    #f3d590 42%,
+    #8c6a33 66%,
+    #e8c57b 88%,
+    #9b7638
+  );
+  box-shadow:
+    0 34px 70px -24px #000d,
+    0 0 0 1px #00000080,
+    inset 0 0 0 1px #fff4d455,
+    inset 0 0 0 5px #6b4f2140;
+}
+.distinction-figure .moldura-arco:before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #fff0bf, #c99a4c 50%, #7d5d2a);
+  box-shadow:
+    0 0 0 3px #080c13,
+    0 0 0 4px #e2bd74,
+    0 6px 14px #0009;
+}
 .distinction-figure .frame {
   aspect-ratio: auto;
-  margin-inline: auto;
+  border-radius: 50% 50% 2px 2px / calc(var(--curva) - var(--borda))
+    calc(var(--curva) - var(--borda)) 2px 2px;
+  box-shadow:
+    0 0 0 3px #080c13,
+    0 0 0 4px #f2d58bb0;
+  background: #080c13;
+}
+.distinction-figure .frame:after {
+  inset: 10px;
+  border-color: #f1ce8573;
 }
 .distinction-figure .frame img {
   position: static;
@@ -56,10 +108,44 @@
   height: auto;
 }
 .distinction-figure figcaption {
-  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
   text-align: center;
   font: italic 500 18px/1.4 var(--cormorant);
   color: #cfc6b4;
+}
+.distinction-figure figcaption:before,
+.distinction-figure figcaption:after {
+  content: "";
+  flex: 0 0 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a45c);
+}
+.distinction-figure figcaption:after {
+  transform: scaleX(-1);
+}
+@media (max-width: 600px) {
+  .distinction-figure .moldura {
+    --borda: 10px;
+  }
+  .distinction-figure .moldura-arco:before {
+    top: -9px;
+    width: 18px;
+    height: 18px;
+  }
+  .distinction-figure .frame:after {
+    inset: 7px;
+  }
+  .distinction-figure figcaption {
+    font-size: 16px;
+  }
+  .distinction-figure figcaption:before,
+  .distinction-figure figcaption:after {
+    flex-basis: 18px;
+  }
 }
 .distinction-more {
   margin-top: clamp(40px, 5vw, 70px);
