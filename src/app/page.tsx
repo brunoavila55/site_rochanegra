@@ -17,8 +17,10 @@ import { Footer } from "@/components/layout/footer";
 import { Scroll } from "@/components/animations/scroll";
 import { loja, mostrarGaleria, mostrarLinhaDoTempo } from "@/content/loja";
 import { siteUrl } from "@/lib/url";
+import { openGraphSite } from "@/lib/share";
 export const metadata = {
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+  openGraph: { ...openGraphSite, url: "/" },
 };
 const organization = {
   "@context": "https://schema.org",
